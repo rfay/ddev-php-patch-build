@@ -1,6 +1,6 @@
 name: php-patch-build
 
-ddev_version_constraint: ">= v1.24.10"
+ddev_version_constraint: ">= v1.25.6"
 
 project_files:
   - docker-compose.php-patch-build.yaml

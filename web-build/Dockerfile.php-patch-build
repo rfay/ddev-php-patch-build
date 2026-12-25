@@ -37,7 +37,7 @@ if ! curl -fsIL --retry 3 -o /dev/null "${PHP_SRC_URL}"; then
   # Pre-release versions like 8.6.0RC4 are on downloads.php.net, listed by php.net
   PHP_SRC_URL="$(curl -fsSL --retry 3 "https://www.php.net/pre-release-builds.php?format=json" | jq -r --arg v "${STATIC_PHP_VERSION}" '.[] | objects | .release | objects | select(.version == $v) | .files.gz.path' | head -n 1)"
   if [ -z "${PHP_SRC_URL}" ]; then
-    echo "PHP ${STATIC_PHP_VERSION} not found on php.net, or not the current pre-release" >&2
+    echo "PHP ${STATIC_PHP_VERSION} not found on php.net. For pre-releases, only the current one is available, see https://www.php.net/pre-release-builds.php" >&2
     exit 1
   fi
 fi

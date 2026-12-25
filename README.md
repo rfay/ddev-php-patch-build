@@ -97,7 +97,7 @@ If you hit GitHub rate limits while downloading `static-php-cli` extensions, exp
 export DDEV_GITHUB_TOKEN=your_github_token
 ```
 
-DDEV passes `DDEV_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN` to the build as a secret, so the token isn't stored in the image. This requires DDEV newer than v1.25.4; older versions build without a token.
+DDEV passes `DDEV_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN` to the build as a secret, so the token isn't stored in the image.
 
 | Variable                | Flag                      | Default                                                                                                                                                                                                                                                                  |
 |-------------------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
