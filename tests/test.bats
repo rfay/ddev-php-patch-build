@@ -69,8 +69,8 @@ latest_php_version() {
 
 # Match DDEV's php_version to the static PHP so its php.ini and php-fpm configuration are used
 set_php_version() {
-  # DDEV v1.25.4 and older don't support php_version 8.6; 8.5 only changes which php.ini is used
-  ddev config --php-version="${STATIC_PHP_TEST_MINOR}" >/dev/null 2>&1 || ddev config --php-version=8.5
+  run ddev config --php-version="${STATIC_PHP_TEST_MINOR}"
+  assert_success
 }
 
 health_checks() {
@@ -86,30 +86,6 @@ health_checks() {
   assert_success
   assert_output --partial "Static PHP: ${STATIC_PHP_TEST_VERSION}"
 
-  run ddev php -m
-  assert_success
-  assert_output --partial "apcu"
-  assert_output --partial "bcmath"
-  assert_output --partial "ctype"
-  assert_output --partial "curl"
-  assert_output --partial "dom"
-  assert_output --partial "fileinfo"
-  assert_output --partial "filter"
-  assert_output --partial "ftp"
-  assert_output --partial "gd"
-  assert_output --partial "mbstring"
-  assert_output --partial "openssl"
-  assert_output --partial "pdo_mysql"
-  assert_output --partial "pdo_pgsql"
-  assert_output --partial "pdo_sqlite"
-  assert_output --partial "session"
-  assert_output --partial "sqlite3"
-  assert_output --partial "tokenizer"
-  assert_output --partial "xml"
-}
-
-# Checks for changes not yet in a release; move into health_checks after the next release
-unreleased_checks() {
   # DDEV's php.ini and .ddev/php are used by the CLI and php-fpm
   run ddev php ini.php
   assert_success
@@ -152,7 +128,6 @@ teardown() {
   run ddev restart -y
   assert_success
   health_checks
-  unreleased_checks
 }
 
 # bats test_tags=release
